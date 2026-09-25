@@ -38,8 +38,10 @@ sigma_double = (0.5 * eye(N) + D) \ rhs.';
 
 
 % Pick the domain we want to see the solution on
-xspan = -1.7:0.005:1.7;
-yspan = -1.7:0.005:1.7;
+% xspan = -1.7:0.005:1.7;
+% yspan = -1.7:0.005:1.7;
+xspan = -0.233082-0.03:0.0001:0.306918+0.03;
+yspan = 0.325:0.000025:0.65;
 
 
 [xx,yy] = meshgrid(xspan, yspan);
@@ -59,7 +61,7 @@ p = 11; % Order of QBX expansion
 % so we don't expect the results outside of that to be meaningful
 % in any way
 u_qbx = evaluateQBX(G, zz, p, sigma_double, z0);
-sol_true = f_complex(zz);
+sol_true = f(zz);
 
 % Pick out the point inside the region of convergence
 sol_comp = evaluateDLP(G, zz, sigma_double);
@@ -136,21 +138,21 @@ z0 = G.xc(1,z0_index) + 1i.*G.xc(2,z0_index);
 figure;
 imagesc(xspan, yspan, log10(abs(sol_true-sol_comp)))
 clim([-12 0]);
-colorbar;
+% colorbar;
 hold on;
 scatter(G.x, G.y, 'filled', 'red')
 axis equal;
 hold on;
-scatter(G.xc(1, z0_index), G.xc(2, z0_index))
+% scatter(G.xc(1, z0_index), G.xc(2, z0_index))
 hold on;
 
 th = 0:pi/50:2*pi;
 xunit = r * cos(th) + G.xc(1, z0_index);
 yunit = r * sin(th) + G.xc(2, z0_index);
-plot(xunit, yunit, "Color", '#808080', "LineStyle", "--", "LineWidth", 2)
+% plot(xunit, yunit, "Color", '#808080', "LineStyle", "--", "LineWidth", 2)
 hold on;
-plot(ellipse_small.x(mask), ellipse_small.y(mask), "Color", '#808080', ...
-    "LineStyle", "--", "LineWidth", 2)
+% plot(ellipse_small.x(mask), ellipse_small.y(mask), "Color", '#808080', ...
+%     "LineStyle", "--", "LineWidth", 2)
 
 cf = gcf;
 fontsize(cf, 24, "points")

@@ -311,7 +311,7 @@ axis xy equal
 
 N = 500;
 
-G = ellipse(1.3, 0.3, 0.2, 6, 0.5, N);
+G = ellipse(1.3, 0.3, 0.2, 6, N);
 
 D = discreteDLP(G);
 
